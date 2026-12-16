@@ -18,13 +18,13 @@ class MealController extends Controller
 
     public function store(Request $request)
     {
-        $request->validate([
+        $validated = $request->validate([
             'name' => 'required|string|max:255',
-            'price' => 'required|numeric',
+            'price' => 'required|numeric|min:0',
             'category_id' => 'required|exists:categories,id',
         ]);
 
-        Meal::create($request->all());
+        Meal::create($validated);
 
         return redirect()->route('meals.index')->with('success', 'Meal added successfully.');
     }

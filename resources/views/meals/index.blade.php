@@ -11,18 +11,27 @@
       <form method="POST" action="{{ route('meals.store') }}">
         @csrf
         <div class="mb-3">
-          <input type="text" name="name" class="form-control" placeholder="Meal name" required>
+          <input type="text" name="name" value="{{ old('name') }}" class="form-control @error('name') is-invalid @enderror" placeholder="Meal name" required>
+          @error('name')
+            <div class="invalid-feedback">{{ $message }}</div>
+          @enderror
         </div>
         <div class="mb-3">
-          <select name="category_id" class="form-select" required>
+          <select name="category_id" class="form-select @error('category_id') is-invalid @enderror" required>
             <option value="">Select Category</option>
             @foreach($categories as $category)
-              <option value="{{ $category->id }}">{{ $category->name }}</option>
+              <option value="{{ $category->id }}" @selected(old('category_id') == $category->id)>{{ $category->name }}</option>
             @endforeach
           </select>
+          @error('category_id')
+            <div class="invalid-feedback">{{ $message }}</div>
+          @enderror
         </div>
         <div class="mb-3">
-          <input type="number" step="0.01" name="price" class="form-control" placeholder="Price" required>
+          <input type="number" step="0.01" min="0" name="price" value="{{ old('price') }}" class="form-control @error('price') is-invalid @enderror" placeholder="Price" required>
+          @error('price')
+            <div class="invalid-feedback">{{ $message }}</div>
+          @enderror
         </div>
         <button type="submit" class="btn btn-success w-100">Save Meal</button>
       </form>

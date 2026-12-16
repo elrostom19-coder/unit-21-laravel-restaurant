@@ -1,11 +1,11 @@
 # Restaurant Menu & Management Portal - Unit 21 (Laravel)
 
-Laravel CRUD application built for the Grade 3 Semester 1 field training guide, Unit 21: Laravel Breeze authentication, Eloquent models with a one-to-many relationship, resource-style controllers protected by middleware, Blade views and a public menu page.
+Laravel application built for the Grade 3 Semester 1 field training guide, Unit 21 (PHP Level 3 - Laravel Framework). It follows the session "Restaurant Menu & Management Portal" step by step: a Laravel project created with Composer, a MySQL connection in `.env`, Laravel Breeze authentication, Eloquent models with a one-to-many relationship, category and meal CRUD behind the `auth` middleware, and a public menu page.
 
 ## Stack
 
-- Laravel 12 + Laravel Breeze (Blade)
-- MySQL (`restaurant_db`)
+- Laravel 12 with Laravel Breeze (Blade)
+- MySQL database `restaurant_db`
 - Eloquent: `Category` hasMany `Meal`, `Meal` belongsTo `Category`
 - Bootstrap 5 from the CDN
 
@@ -13,7 +13,7 @@ Laravel CRUD application built for the Grade 3 Semester 1 field training guide, 
 
 - PHP 8.2 or newer with the `pdo_mysql` extension
 - Composer
-- MySQL 8 (XAMPP is fine)
+- MySQL 8 (XAMPP works)
 
 ## Setup
 
@@ -23,7 +23,7 @@ cp .env.example .env
 php artisan key:generate
 ```
 
-Create a database named `restaurant_db`, then set the connection in `.env`:
+Create a database named `restaurant_db` and set the connection in `.env`:
 
 ```
 DB_CONNECTION=mysql
@@ -34,13 +34,13 @@ DB_USERNAME=root
 DB_PASSWORD=
 ```
 
-Create the tables and the demo accounts:
+Create the tables and the demo data:
 
 ```bash
 php artisan migrate --seed
 ```
 
-If you prefer phpMyAdmin, import `database/restaurant_db.sql` instead; it creates the tables, the three accounts, four categories and nine meals.
+If you prefer phpMyAdmin, import `database/restaurant_db.sql` instead. It creates the three tables, the admin account, four categories and nine meals.
 
 Start the server:
 
@@ -48,17 +48,15 @@ Start the server:
 php artisan serve
 ```
 
-The site is then on http://127.0.0.1:8000.
+The site runs on http://127.0.0.1:8000.
 
-## Accounts
+## Account
 
-| Email | Password | Lands on |
-| --- | --- | --- |
-| `admin@restaurant.test` | `Admin@123` | `/categories` |
-| `owner@restaurant.test` | `Owner@123` | `/dashboard` |
-| `student@restaurant.test` | `Student@123` | `/` - public menu |
+| Email | Password |
+| --- | --- |
+| `admin@restaurant.test` | `Admin@123` |
 
-Anyone can also register on `/register`; new accounts get the `student` role.
+Registering on `/register` also creates an account that can manage the menu.
 
 ## Routes
 
@@ -73,4 +71,21 @@ Anyone can also register on `/register`; new accounts get the `student` role.
 | POST | `/meals` | Create a meal |
 | DELETE | `/meals/{meal}` | Delete a meal |
 
-`/categories` and `/meals` sit behind the `auth` middleware and the `role:admin,owner` gate, so a visitor is sent to the login page and a student back to the dashboard. Register, login and logout come from Laravel Breeze.
+`/dashboard`, `/categories` and `/meals` sit inside the `auth` middleware group in `routes/web.php`, so visitors are sent to the login page. Register, login, logout and password reset come from Laravel Breeze.
+
+## Validation
+
+- Category name: `required|string|max:255`
+- Meal name: `required|string|max:255`
+- Meal price: `required|numeric|min:0`
+- Meal category: `required|exists:categories,id`
+
+Errors are shown above the form and next to each field, and the submitted values are kept.
+
+## Tests
+
+```bash
+php artisan test
+```
+
+The feature tests cover the public menu, guest redirects, registration, category and meal CRUD, every validation rule and the cascade delete from category to meal.

@@ -4,7 +4,7 @@
 
 @section('content')
 <h2 class="mb-1 text-secondary">Dashboard</h2>
-<p class="text-secondary mb-4">Signed in as {{ auth()->user()->name }} ({{ auth()->user()->role }}).</p>
+<p class="text-secondary mb-4">Signed in as {{ auth()->user()->name }}.</p>
 
 <div class="row g-4">
   <div class="col-md-6">
@@ -19,8 +19,7 @@
     <div class="card shadow-sm border-0 p-4">
       <h5 class="mb-3">Your account</h5>
       <p class="mb-1"><span class="text-secondary">Name:</span> {{ auth()->user()->name }}</p>
-      <p class="mb-1"><span class="text-secondary">Email:</span> {{ auth()->user()->email }}</p>
-      <p class="mb-0"><span class="text-secondary">Role:</span> {{ auth()->user()->role }}</p>
+      <p class="mb-0"><span class="text-secondary">Email:</span> {{ auth()->user()->email }}</p>
     </div>
   </div>
 </div>

@@ -11,7 +11,10 @@
       <form method="POST" action="{{ route('categories.store') }}">
         @csrf
         <div class="mb-3">
-          <input type="text" name="name" class="form-control" placeholder="Category name" required>
+          <input type="text" name="name" value="{{ old('name') }}" class="form-control @error('name') is-invalid @enderror" placeholder="Category name" required>
+          @error('name')
+            <div class="invalid-feedback">{{ $message }}</div>
+          @enderror
         </div>
         <button type="submit" class="btn btn-success w-100">Save</button>
       </form>

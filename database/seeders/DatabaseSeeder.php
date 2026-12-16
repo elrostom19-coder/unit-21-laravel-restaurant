@@ -11,14 +11,23 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        User::firstOrCreate(
-            ['email' => 'admin@restaurant.test'],
-            [
-                'name' => 'Portal Admin',
-                'password' => 'Admin@123',
-                'email_verified_at' => now(),
-            ]
-        );
+        $accounts = [
+            ['name' => 'Portal Admin', 'email' => 'admin@restaurant.test', 'password' => 'Admin@123', 'role' => 'admin'],
+            ['name' => 'Restaurant Owner', 'email' => 'owner@restaurant.test', 'password' => 'Owner@123', 'role' => 'owner'],
+            ['name' => 'Demo Student', 'email' => 'student@restaurant.test', 'password' => 'Student@123', 'role' => 'student'],
+        ];
+
+        foreach ($accounts as $account) {
+            User::updateOrCreate(
+                ['email' => $account['email']],
+                [
+                    'name' => $account['name'],
+                    'password' => $account['password'],
+                    'role' => $account['role'],
+                    'email_verified_at' => now(),
+                ]
+            );
+        }
 
         $menu = [
             'Starters' => [

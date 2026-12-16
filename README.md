@@ -40,7 +40,7 @@ Create the tables and the demo data:
 php artisan migrate --seed
 ```
 
-If you prefer phpMyAdmin, import `database/restaurant_db.sql` instead. It creates the three tables, the admin account, four categories and nine meals.
+If you prefer phpMyAdmin, import `database/restaurant_db.sql` instead. It creates the three tables, the three accounts, four categories and nine meals.
 
 Start the server:
 
@@ -50,13 +50,15 @@ php artisan serve
 
 The site runs on http://127.0.0.1:8000.
 
-## Account
+## Accounts
 
-| Email | Password |
-| --- | --- |
-| `admin@restaurant.test` | `Admin@123` |
+| Email | Password | Role | Lands on |
+| --- | --- | --- | --- |
+| `admin@restaurant.test` | `Admin@123` | admin | `/categories` |
+| `owner@restaurant.test` | `Owner@123` | owner | `/dashboard` |
+| `student@restaurant.test` | `Student@123` | student | `/` - public menu |
 
-Registering on `/register` also creates an account that can manage the menu.
+Registering on `/register` creates a `student` account. Every signed-in account can manage the menu: the role only decides where you land after login and what the dashboard shows, it does not gate any route.
 
 ## Routes
 

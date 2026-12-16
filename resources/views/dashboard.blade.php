@@ -4,7 +4,7 @@
 
 @section('content')
 <h2 class="mb-1 text-secondary">Dashboard</h2>
-<p class="text-secondary mb-4">Signed in as {{ auth()->user()->name }}.</p>
+<p class="text-secondary mb-4">Signed in as {{ auth()->user()->name }} ({{ auth()->user()->role }}).</p>
 
 <div class="row g-4">
   <div class="col-md-6">
